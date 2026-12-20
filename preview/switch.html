@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSH 模型菜单与莫比乌斯模式</title>
+<style>
+  :root{color-scheme:light dark;font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;background:light-dark(#f4f7fc,#17181d);color:light-dark(#23232a,#f4f4f6);--muted:light-dark(#60606d,#b7b7c4);--accent:light-dark(#2056bd,#95bdff)}
+  *{box-sizing:border-box}
+  body{margin:0;padding:clamp(20px,3.5vw,52px) 16px}
+  main{max-width:740px;margin:auto}
+  header{text-align:center;margin-bottom:28px}
+  h1{font-size:clamp(24px,5vw,34px);line-height:1.4;letter-spacing:-.02em;margin:.25em 0}
+  p{color:var(--muted);margin:0}
+  .examples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px 16px;margin:22px 0 0;max-width:none}
+  .examples h2{grid-column:1/-1;display:flex;align-items:center;gap:9px}
+  .examples h2::before{content:"";width:16px;height:16px;border-radius:50%;background:linear-gradient(110deg,#2049b9,#3964fe,#60bbff)}
+  .purple h2::before{background:linear-gradient(110deg,#3455b8,#7060cc,#8860c2)}
+  .examples h2 span{color:var(--muted);font-weight:400;font-size:13px}
+  figure{margin:0;padding:6px 0 18px;background:#fff;border-radius:20px;color:#242429;box-shadow:0 1px 4px #1111}
+  img{display:block;margin:auto;max-width:100%;height:auto;border-radius:16px}
+  figcaption{text-align:center;padding:0 12px}
+  strong{color:var(--accent)}
+  section{max-width:610px;margin:34px auto 0}
+  h2{font-size:18px;margin:0}
+  ul{padding-left:1.25em;margin-top:10px}
+  li{margin:9px 0}
+  small{color:var(--muted);display:block;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p>DSH · 模型菜单</p>
+    <h1>推理档位与 <strong>∞</strong> 莫比乌斯模式</h1>
+    <p>右键输入框底部的模型名，在「滑轨配色」里选蓝色或紫色，立即生效。</p>
+  </header>
+  <section class="examples" aria-labelledby="blue">
+    <h2 id="blue">DSH 蓝 <span>默认</span></h2>
+    <figure><img src="desktop-max.png" alt="蓝色渐变滑轨停在 Max 档" width="350" height="146"><figcaption>Max 档</figcaption></figure>
+    <figure><img src="desktop-infinity.png" alt="蓝色星尘滑轨与白色无穷旋钮" width="350" height="146"><figcaption>∞ 莫比乌斯档</figcaption></figure>
+  </section>
+  <section class="examples purple" aria-labelledby="purple">
+    <h2 id="purple">星云紫</h2>
+    <figure><img src="purple-max.png" alt="紫色渐变滑轨停在 Max 档" width="350" height="146"><figcaption>Max 档</figcaption></figure>
+    <figure><img src="purple-infinity.png" alt="紫色星尘滑轨与白色无穷旋钮" width="350" height="146"><figcaption>∞ 莫比乌斯档</figcaption></figure>
+  </section>
+  <section>
+    <h2>使用滑轨</h2>
+    <ul>
+      <li>点击底部模型名打开滑轨，拖到 <strong>∞</strong> 开启莫比乌斯，拖回普通档暂停。换色不会启停任务。</li>
+      <li>光带和两层星点会以不同速度流动。系统开启「减少动态效果」后显示静态渐变。</li>
+      <li>点击面板顶部的档位名，或右键底部模型按钮，打开莫比乌斯设置。</li>
+      <li>选择<strong>不定时</strong>让模型自行判断完成，或选择<strong>定时</strong>并输入分钟数，到点自动暂停。</li>
+      <li>空闲时开启会等下一条消息再开始。已有暂停目标时会继续原目标，点「目标与用量」可编辑或清除。</li>
+      <li>点击面板中的模型名切换模型。右上角复位按钮可恢复默认档位并关闭莫比乌斯。</li>
+    </ul>
+    <small>截图来自独立的 DSH 测试会话。此预览页不会连接模型或启动任务。</small>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+NOTICE — dsh-effort-slider-aurora
+
+This repository is a community fork / integrated edition maintained by Aemeath (glaszvf-web).
+
+Upstream chain (all MIT):
+1. dsh-codex-effort-slider by Microqian2th
+   https://github.com/Microqian2th/dsh-codex-effort-slider
+   Copyright (c) 2026 dsh-codex-effort-slider contributors
+2. dsh-codex-continuity by guishen101, v2.1.2
+   https://github.com/guishen101/dsh-codex-continuity
+   Copyright (c) 2026 guishen101
+   Adds the infinity (continuous) level, timed goals, token budget and goal controls.
+3. codex-effort-slider skin (Claude Code, 2026-12-20) — self-made CSS skin for Codex desktop,
+   MIT, authored for the owner of this project. Its six-tier palette, flow, sheen, wave,
+   glowing knob, rotating halo, ring pulse and gradient header were ported to DSH.
+4. Changes in this fork (2026-12-21):
+   - New third theme 'aurora' (极光六色): six-tier colors ported from codex-effort-slider to the dcc-* rail DOM.
+   - Renamed the infinity mode display text to 莫比乌斯 (Mobius).
+   - Fixed drag flicker; hid the popup scrollbar.
+
+MIT License terms of the upstream projects apply to the corresponding portions.
+See LICENSE for the full text.

@@ -1,0 +1,65 @@
+{
+  "name": "dsh-codex-continuity",
+  "version": "2.1.2",
+  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，可选 DSH 蓝和星云紫两套流动星光渐变 / Codex-style model picker and persistent mode for DSH with flowing blue and purple stardust gradients · 2026-12-21 本地融合版：新增第三套极光六色主题（移植 Claude Code 的 codex-effort-slider 皮肤）",
+  "icon": "./icon.svg",
+  "license": "MIT",
+  "author": "guishen101",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guishen101/dsh-codex-continuity.git"
+  },
+  "bugs": {
+    "url": "https://github.com/guishen101/dsh-codex-continuity/issues"
+  },
+  "homepage": "https://github.com/guishen101/dsh-codex-continuity#readme",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "continuity",
+    "persistent-task",
+    "ui"
+  ],
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "LICENSE",
+    "README.md",
+    "test",
+    "preview",
+    "screenshots.json"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22",
+    "dsh": "^0.3.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
