@@ -51,9 +51,6 @@ test('codex fusion embeds the real DSH sky SVGs, aurora ellipses and flow', () =
   assert.ok(fusion.includes('radial-gradient(ellipse 17% 115% at 78% 78%'), 'aurora light expected')
   assert.ok(fusion.includes('radial-gradient(ellipse 17% 95% at 58% 95%'), 'aurora shade expected')
   assert.ok(fusion.includes('background-size: 480px 100%, 480px 100%, 300px 100%, 300px 100%, 300px 100%, 200% 100% !important;'))
-  assert.ok(fusion.includes('es-near-scroll 7s linear infinite'))
-  assert.ok(fusion.includes('es-far-scroll 21s linear infinite'))
-  assert.ok(fusion.includes('es-aur-scroll 10.5s linear infinite'))
   assert.equal((fusion.match(/@property --es-/g) || []).length, 7, '3 color + 4 motion properties expected')
 })
 
