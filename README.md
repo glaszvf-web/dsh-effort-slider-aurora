@@ -9,15 +9,15 @@
 这个仓库同时放两个宿主上的同一套极光六色，装在哪个宿主上就用哪一份：
 
 - **DSH 版**（2.2.0）：本仓库根目录就是，装法见下面的“安装与使用”，带 `∞` 莫比乌斯持续模式，可选“输入框胶囊”档位入口。
-- **ChatGPT / Codex 桌面版**：在 [`codex/`](./codex/README.md)，纯 CSS 注入。`codex/effort-slider.css` 是原版极光六色（v2.1）；`codex/effort-slider-fusion.css` 是融合版（v3.1），在原版之上叠进了 DSH 的星云涌动、星尘粒子与一缕游动的光弧。
+- **ChatGPT / Codex 桌面版**：在 [`codex/`](./codex/README.md)，纯 CSS 注入。`codex/effort-slider.css` 是原版极光六色（v2.1）；`codex/effort-slider-fusion.css` 是融合版（v4.0），把 DSH 的整个星空层原样搬了进来——同款 SVG 星尘、同款 8 描边波浪光带、同款三层椭圆极光，用 data-URI 放进 CSS，不新增 DOM。
 
 两边共用同一套色板、时长与动效语法，完整令牌与层级见 [`docs/DESIGN-LANGUAGE.md`](./docs/DESIGN-LANGUAGE.md)。
 
 ## 最近更新（2026-12-21 · 2.2.0）
 
 - DSH 插件升到 2.2.0：新增可选的 **输入框档位胶囊** 入口，默认仍是模型菜单里的滑轨。
-- 仓库加入 ChatGPT / Codex 桌面版的极光六色皮肤（原版 v2.1、纯 CSS 融合版 v3.1）。
-- 设计语言升到 v1.1（[`docs/DESIGN-LANGUAGE.md`](./docs/DESIGN-LANGUAGE.md)），完整记录见 [`CHANGELOG.md`](./CHANGELOG.md)。
+- 仓库加入 ChatGPT / Codex 桌面版的极光六色皮肤（原版 v2.1、完整移植 DSH 星空的融合版 v4.0）。
+- 设计语言升到 v1.2（[`docs/DESIGN-LANGUAGE.md`](./docs/DESIGN-LANGUAGE.md)），完整记录见 [`CHANGELOG.md`](./CHANGELOG.md)。
 
 ## 现在长这样
 

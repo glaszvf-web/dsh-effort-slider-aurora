@@ -31,15 +31,30 @@ test('codex fusion keeps the six-tier palette and every original effect', () => 
   }
 })
 
-test('codex fusion adds parallax stars, nebula blooms and an in-fill arc ribbon', () => {
-  assert.ok(fusion.includes('@keyframes es-aurora-drift'))
-  assert.ok(fusion.includes('background-image:'), 'multi-layer background expected')
-  assert.ok(fusion.includes('240px 100%, 240px 100%, 240px 100%'), 'three near star tiles expected')
-  assert.ok(fusion.includes('160px 100%, 160px 100%'), 'two far star tiles expected')
-  assert.ok(fusion.includes('300px 100%, 300px 100%, 300px 100%'), 'three nebula tiles expected')
-  assert.ok(fusion.includes('ellipse 100% 100% at 50% 150%'), 'arc ribbon ring expected')
-  assert.ok(fusion.includes('from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0% 50%, 0% 50%, 0% 50%, 0% 0%, 0% 0%, 0% 50%; }'), '11-layer start positions expected')
-  assert.ok(fusion.includes('to   { background-position: -240px 0, -240px 0, -240px 0, 160px 0, 160px 0, -300px 50%, -300px 50%, -300px 50%, 0% 0%, 0% 0%, 200% 50%; }'), '11-layer end positions expected')
+test('codex fusion embeds the real DSH sky SVGs, aurora ellipses and flow', () => {
+  assert.ok(fusion.includes('@keyframes es-near-scroll'))
+  assert.ok(fusion.includes('@keyframes es-far-scroll'))
+  assert.ok(fusion.includes('@keyframes es-aur-scroll'))
+  assert.ok(fusion.includes('@keyframes es-flow-x'))
+  const svgs = [...fusion.matchAll(/data:image\/svg\+xml;base64,([A-Za-z0-9+/=]+)/g)]
+  assert.equal(svgs.length, 2, 'two embedded SVG layers expected')
+  const decoded = svgs.map(m => Buffer.from(m[1], 'base64').toString('utf8'))
+  for (const svg of decoded) {
+    assert.ok(svg.includes('viewBox="0 0 480 24"'), '480x24 viewBox expected')
+    assert.equal((svg.match(/stroke-width=/g) || []).length, 8, '8 wave strokes expected')
+    assert.ok(svg.includes('translate(240 0)'), 'second tile expected')
+  }
+  const all = decoded.join('')
+  assert.ok(all.includes('M0 -2.5 Q.24 -.3 2.2 0'), 'four-point sparkle path expected')
+  assert.equal((all.match(/<circle|<path opacity/g) || []).length, 48 + 28, 'far 24 + near 14 stars, doubled per layer')
+  assert.ok(fusion.includes('radial-gradient(ellipse 27% 135% at 33% 24%'), 'aurora halo expected')
+  assert.ok(fusion.includes('radial-gradient(ellipse 17% 115% at 78% 78%'), 'aurora light expected')
+  assert.ok(fusion.includes('radial-gradient(ellipse 17% 95% at 58% 95%'), 'aurora shade expected')
+  assert.ok(fusion.includes('background-size: 480px 100%, 480px 100%, 300px 100%, 300px 100%, 300px 100%, 200% 100% !important;'))
+  assert.ok(fusion.includes('es-near-scroll 7s linear infinite'))
+  assert.ok(fusion.includes('es-far-scroll 21s linear infinite'))
+  assert.ok(fusion.includes('es-aur-scroll 10.5s linear infinite'))
+  assert.equal((fusion.match(/@property --es-/g) || []).length, 7, '3 color + 4 motion properties expected')
 })
 
 test('codex fusion downgrades motion for both OS and app preferences', () => {

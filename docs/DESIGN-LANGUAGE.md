@@ -1,6 +1,6 @@
 # 极光六色 · AURORA SIX 设计语言
 
-> 版本 1.1 · 2026-12-21 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.1、融合版 v3.1）。
+> 版本 1.2 · 2026-12-21 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.1、融合版 v4.0）。
 > 作者：Aemeath（爱弥斯）· 许可：MIT。
 
 ## 一句话
@@ -64,29 +64,30 @@ DSH 版（`dsh-codex-continuity`）的极光六色不只是六色皮肤，它还
 - **波浪光带**：每层同时画 8 条同波形、不同粗细与透明度的描边——宽度 `[17, 13, 10, 7, 5, 3, 1.8, .78]`，透明度 `[.035, .04, .055, .08, .10, .13, .18, .72]`。宽的当雾、细的当线，所以能同时看到一条亮的涌浪线和它周围的柔光。
 - 星空只在 `normal / strong / infinite` 档可见：normal 透明度 `.45`，strong `.78`，静音档不亮。
 
-## 星空层：Codex 融合版怎么用纯 CSS 补回来
+## 星空层：Codex 融合版怎么原样搬进去
 
-Codex 桌面端只能被注入一份 `<style>`，不能加 DOM。融合版（`codex/effort-slider-fusion.css`）把这套语言映射到填充条的 `background-image` 上：
+Codex 桌面端只能被注入一份 `<style>`，不能加 DOM。融合版 v4.0（`codex/effort-slider-fusion.css`）把 DSH 的星空 SVG 原样生成成 data-URI，叠在填充条的 `background-image` 上——同一套 SVG 路径、同一组星点坐标、同一组描边：
 
-- **星尘**：近层 240px 宽 tile（3 个 radial-gradient 各一颗，向左移 `-240px`），远层 160px tile（2 颗，向右移 `+160px`），两层反向跑出视差。
-- **星云**：三片白色椭圆光雾——`ellipse 24% 130% at 30% 32%` 从白 `.52` 到 `.14 @42%` 再到透明，`ellipse 20% 115% at 68% 66%` 白 `.36`，`ellipse 16% 95% at 52% 96%` 用 `color-mix(in srgb, var(--es-a) 42%, white)`——tile 300px，向左漂。
-- **光弧**：`radial-gradient(ellipse 100% 100% at 50% 150%, …)` 取椭圆环的顶弧——97.6% 到 98.9% 是白 `.8` 的细线，95.5% 到 97.5% 是白 `.26` 的柔光。中心在元素下方 1.5 倍处，所以弧线只在填充段内部微微上拱。
-- 全部 11 层（3 近星 + 2 远星 + 3 星云 + 2 光弧 + 1 底渐变）由同一条 `es-aurora-drift` 关键帧移位，`speed` 仍按时长换档。
+- **星尘近/远层**：近层 14 颗、远层 24 颗（每层在 SVG 里复制成 240 单位两块 tile），四角星路径、圆点半径 .42–.87、透明度 .48–.98 全部照 DSH 的 `noise()` 公式生成；两层分别为 480px 100% 的 tile，背景位移动画 7s / 21s 滚 240px。
+- **星云穹顶**：`ellipse 27% 135% at 33% 24%`（`--es-glow`）、`17% 115% at 78% 78%`（`--es-a`）、`17% 95% at 58% 95%`（`--es-b`）三层 radial-gradient，tile 300px，10.5s 滚一圈。
+- **波浪光带**：SVG 里同一条波形画 8 遍——宽度 `[17, 13, 10, 7, 5, 3, 1.8, .78]`，透明度 `[.035, .04, .055, .08, .10, .13, .18, .72]`。宽的当雾、细的当线，所以能看到一条亮的涌浪线加周围的柔光。
+- **动画**：注册 `--es-near-x` / `--es-far-x` / `--es-aur-x` / `--es-flow-x` 四个自定义属性，四条 keyframes 分别驱动星尘、极光与底渐变；`--es-speed` 仍只控制底渐变与扫光、光环的节奏。
+- 与 DSH 的差别只有两处：远层星点在 DSH 里用 `--dcc-light` 上色（随档位色走），data-URI 里固定成白色；DSH 的 `normal .45 / strong .78` 星空透明度没有搬（背景层没法单独调透明度）。档位色仍然来自同一套六色变量。
 
 ## 两端对照
 
-| | DSH 版（极光六色主题） | Codex 原版 v2.1 | Codex 融合版 v3.1 |
+| | DSH 版（极光六色主题） | Codex 原版 v2.1 | Codex 融合版 v4.0 |
 |---|---|---|---|
 | 载体 | DSH 插件：React 组件 + CSS | 纯 CSS 注入 | 纯 CSS 注入 |
 | 档位 | 0–5 + `∞` 莫比乌斯 | 0–5 | 0–5 |
 | 六色 / 流动 / 扫光 / 换档波 / 光环 / 呼吸 / 渐变字 | 有 | 有 | 有 |
-| 星云穹顶 | 有（.dcc-aurora 三光团） | 无 | 有（3 层白雾） |
-| 星尘 | 有（SVG 两层 38 颗，含四角星） | 无 | 有（两层背景 tile 点） |
-| 波浪光带 | 有（8 描边 SVG 波形） | 无 | 有（椭圆环顶弧 + 外圈柔光） |
+| 星云穹顶 | 有（.dcc-aurora 三光团） | 无 | 有（同一组 3 层 radial-gradient） |
+| 星尘 | 有（SVG 两层 38 颗，含四角星） | 无 | 有（同款 SVG 两层 38 颗 × 2 tile，含四角星） |
+| 波浪光带 | 有（8 描边 SVG 波形） | 无 | 有（同款 8 描边 SVG 波形） |
 | 换档速度联动 | 有 | 有 | 有 |
 | 减少动效降级 | 有 | 有 | 有 |
 
-DSH 版的星空是真正画出来的 SVG 波浪与星点，所以更细腻、有柔光雾；Codex 融合版用渐变近似，受限于只能改 CSS。两边共享同一套色板、时长、层级与节奏，切换宿主不会换一种“性格”。
+Codex 融合版 v4.0 起，两边的星空层是同一套 SVG。差别只剩远层星点固定为白色，以及 Codex 侧没有按档位缩放星空透明度。两边共享同一套色板、时长、层级与节奏，切换宿主不会换一种“性格”。
 
 ## 一级档位入口：输入框胶囊（DSH 2.2.0 新增）
 
@@ -113,7 +114,7 @@ DSH 版的星空是真正画出来的 SVG 波浪与星点，所以更细腻、�
 ## 参考实现
 
 - `codex/effort-slider.css` —— Codex 原版极光六色（v2.1）
-- `codex/effort-slider-fusion.css` —— Codex 融合版（v3.1）
+- `codex/effort-slider-fusion.css` —— Codex 融合版（v4.0）
 - DSH 版在根目录 `lib/client.js`（底座 [guishen101/dsh-codex-continuity](https://github.com/guishen101/dsh-codex-continuity)，其上游 [Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)）
 - 本仓库：https://github.com/glaszvf-web/dsh-effort-slider-aurora
 
