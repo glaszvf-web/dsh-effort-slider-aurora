@@ -57,6 +57,20 @@ test('codex fusion embeds the real DSH sky SVGs, aurora ellipses and flow', () =
   assert.equal((fusion.match(/@property --es-/g) || []).length, 7, '3 color + 4 motion properties expected')
 })
 
+
+test('codex fusion paces the sky by effort level and fast mode', () => {
+  assert.ok(fusion.includes('--es-level-pace: 1; --es-sky-ease: linear;'))
+  for (const pair of [['0', '1.5'], ['1', '1.25'], ['2', '1'], ['3', '.82'], ['4', '.68'], ['5', '.56']]) {
+    assert.ok(fusion.includes(`:has([aria-valuenow="${pair[0]}"]) [class*="Range-"] { --es-level-pace: ${pair[1]}; }`), 'level ' + pair[0] + ' pace')
+  }
+  assert.ok(fusion.includes('es-near-scroll calc(7s * var(--es-pace)) var(--es-sky-ease, linear) infinite'))
+  assert.ok(fusion.includes('es-far-scroll calc(21s * var(--es-pace)) var(--es-sky-ease, linear) infinite'))
+  assert.ok(fusion.includes('es-aur-scroll calc(10.5s * var(--es-pace)) var(--es-sky-ease, linear) infinite'))
+  assert.ok(fusion.includes(':has([data-fast-mode="true"]) [class*="Range-"]'))
+  assert.ok(fusion.includes('calc(var(--es-level-pace, 1) * var(--es-fast-pace, .8))'))
+  assert.ok(fusion.includes('--es-sky-ease: cubic-bezier(.45, 0, .55, 1);'))
+})
+
 test('codex fusion downgrades motion for both OS and app preferences', () => {
   assert.ok(fusion.includes('prefers-reduced-motion: reduce'))
   assert.ok(fusion.includes('data-reduced-motion="true"'))

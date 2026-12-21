@@ -17,7 +17,8 @@
 
 - DSH 插件升到 2.2.0：新增可选的 **输入框档位胶囊** 入口，默认仍是模型菜单里的滑轨。
 - 仓库加入 ChatGPT / Codex 桌面版的极光六色皮肤（原版 v2.1、完整移植 DSH 星空的融合版 v4.0）。
-- 设计语言升到 v1.2（[`docs/DESIGN-LANGUAGE.md`](./docs/DESIGN-LANGUAGE.md)），完整记录见 [`CHANGELOG.md`](./CHANGELOG.md)。
+- ChatGPT 融合版 v4.1：`--es-level-pace` 让档位越高、星云与波光越急促；原账号 ChatGPT 模型的闪电标（fast mode）开启时再快两成，并换成缓入缓出的节奏。
+- 设计语言升到 v1.3（[`docs/DESIGN-LANGUAGE.md`](./docs/DESIGN-LANGUAGE.md)），完整记录见 [`CHANGELOG.md`](./CHANGELOG.md)。
 
 ## 现在长这样
 

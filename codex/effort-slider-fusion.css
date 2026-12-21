@@ -1,4 +1,4 @@
-/* Codex desktop — reasoning effort slider skin (v4.0 · fusion: aurora six + full DSH sky)
+/* Codex desktop — reasoning effort slider skin (v4.1 · fusion: aurora six + full DSH sky + pace)
  *
  * Paints the reasoning-effort slider popup from the outside, using only the
  * stable data attributes exposed by the app:
@@ -188,7 +188,32 @@
   background-size: 480px 100%, 480px 100%, 300px 100%, 300px 100%, 300px 100%, 200% 100% !important;
   background-repeat: repeat !important;
   background-position: var(--es-near-x) 0, var(--es-far-x) 0, var(--es-aur-x) 0, var(--es-aur-x) 0, var(--es-aur-x) 0, var(--es-flow-x) 50%;
-  animation: es-near-scroll 7s linear infinite, es-far-scroll 21s linear infinite, es-aur-scroll 10.5s linear infinite, es-flow-x var(--es-speed) linear infinite;
+  --es-pace: var(--es-level-pace, 1);
+  animation:
+    es-near-scroll calc(7s * var(--es-pace)) var(--es-sky-ease, linear) infinite,
+    es-far-scroll calc(21s * var(--es-pace)) var(--es-sky-ease, linear) infinite,
+    es-aur-scroll calc(10.5s * var(--es-pace)) var(--es-sky-ease, linear) infinite,
+    es-flow-x var(--es-speed, 2.4s) linear infinite;
+}
+
+
+/* ---- ChatGPT-only pacing parameter ----------------------------------------
+   --es-level-pace is the single knob for how hurried the sky feels: 1 is DSH's
+   original tempo. Lower = quicker. Level 0 drifts calmly; level 5 is brisk.
+   The lightning badge (fast mode, original OpenAI / ChatGPT models only) sets
+   data-fast-mode="true": pace is nudged 20% quicker and the scroll switches
+   from linear to an ease-in-out swell so it breathes instead of running flat.
+   Tune --es-fast-pace (0.8 default) if the fast-mode nudge feels too strong. */
+[data-model-picker-power-slider] [class*="Range-"] { --es-level-pace: 1; --es-sky-ease: linear; }
+[data-model-picker-power-slider]:has([aria-valuenow="0"]) [class*="Range-"] { --es-level-pace: 1.5; }
+[data-model-picker-power-slider]:has([aria-valuenow="1"]) [class*="Range-"] { --es-level-pace: 1.25; }
+[data-model-picker-power-slider]:has([aria-valuenow="2"]) [class*="Range-"] { --es-level-pace: 1; }
+[data-model-picker-power-slider]:has([aria-valuenow="3"]) [class*="Range-"] { --es-level-pace: .82; }
+[data-model-picker-power-slider]:has([aria-valuenow="4"]) [class*="Range-"] { --es-level-pace: .68; }
+[data-model-picker-power-slider]:has([aria-valuenow="5"]) [class*="Range-"] { --es-level-pace: .56; }
+[data-model-picker-power-slider]:has([data-fast-mode="true"]) [class*="Range-"] {
+  --es-pace: calc(var(--es-level-pace, 1) * var(--es-fast-pace, .8));
+  --es-sky-ease: cubic-bezier(.45, 0, .55, 1);
 }
 
 @keyframes es-near-scroll { from { --es-near-x: -240px; } to { --es-near-x: 0px; } }

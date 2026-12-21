@@ -71,6 +71,27 @@ node inject.mjs --json
 - 实现全部落在 `Range-` 的 `background-image` 多层上（2 层 data-URI SVG + 3 层 radial-gradient + 底渐变），没有改选择器约定，也没有加节点。
 - 和 DSH 的两点差别：远层星点在 DSH 里跟着档位的 light 色走，data-URI 里固定成白色；DSH 按 normal .45 / strong .78 调星空透明度，Codex 侧固定 1。
 
+## 节奏参数（ChatGPT 版专有）
+
+星云和波光的急促程度由单独的 `--es-level-pace` 控制（1 = DSH 原速，越小越快），再乘到三层星空动画上：近星 7s、远星 21s、极光 10.5s。底渐变仍按原版 `--es-speed` 走。
+
+| 档位 | `--es-level-pace` | 近星 / 远星 / 极光 |
+|---|---|---|
+| 0 | 1.5 | 10.5s / 31.5s / 15.75s |
+| 1 | 1.25 | 8.75s / 26.25s / 13.125s |
+| 2 | 1 | 7s / 21s / 10.5s |
+| 3 | .82 | 5.74s / 17.22s / 8.61s |
+| 4 | .68 | 4.76s / 14.28s / 7.14s |
+| 5 | .56 | 3.92s / 11.76s / 5.88s |
+
+**闪电标（fast mode）**：只有原账号下的 ChatGPT 自家模型会出现它；DeepSeek 模型没有这个控件，`data-has-speed-control` 是 `false`。开着的时候滑块会带 `data-fast-mode="true"`，样式写成：
+
+- `--es-pace` 再乘 `--es-fast-pace`（默认 `.8`，快两成）；
+- 三层星空动画的缓动从 `linear` 换成 `cubic-bezier(.45, 0, .55, 1)`：每一圈先蓄一点、再涌一下、再收住，这样快而不飘，有呼吸的律动感；底渐变和扫光保持原来的线性。
+- 想让它更克制／更冲，只改 `--es-fast-pace` 一个数就行（它只乘在星空三层上）。
+
+本机实测（CDP 读 `animationDuration`）：档位 2 时 7s / 21s / 10.5s，fast mode 打开后 5.6s / 16.8s / 8.4s，缓动切到 `cubic-bezier(0.45, 0, 0.55, 1)`。
+
 ## DOM 约定
 
 类名带 CSS Modules 哈希，选择器都用属性或前缀匹配，不要写完整类名。

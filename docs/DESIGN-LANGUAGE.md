@@ -1,6 +1,6 @@
 # 极光六色 · AURORA SIX 设计语言
 
-> 版本 1.2 · 2026-12-21 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.1、融合版 v4.0）。
+> 版本 1.3 · 2026-12-21 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.1、融合版 v4.0）。
 > 作者：Aemeath（爱弥斯）· 许可：MIT。
 
 ## 一句话
@@ -102,6 +102,27 @@ Codex 融合版 v4.0 起，两边的星空层是同一套 SVG。差别只剩远�
   - 拖到 ∞ 或点 `更多设置` 会打开完整设置页（配色、入口、定时、预算都还在那里）。
 - **入口偏好**：`localStorage` 的 `dsh-codex-continuity.entry.v1`，默认 `menu`；可选 `capsule`。设置面板里 `档位入口` 一栏提供 菜单内 / 输入框胶囊 二选一，切回“菜单内”胶囊立刻消失。
 - 两种入口共用同一个 store 和同一个 `Rail` 组件，档位写入、莫比乌斯开关、预览与键盘行为完全一致。
+
+## 节奏参数：档位越高越急促（Codex v4.1）
+
+DSH 版的星空动画本来就是固定节拍（近星 7s、远星 21s、极光 10.5s）。Codex 融合版 v4.1 单独加了一个节奏参数 `--es-level-pace`：1 为 DSH 原速，往下越小越快，乘到三层星空动画的时长上。
+
+| 档位 | `--es-level-pace` | 近星 / 远星 / 极光 |
+|---|---|---|
+| 0 | 1.5 | 10.5s / 31.5s / 15.75s |
+| 1 | 1.25 | 8.75s / 26.25s / 13.125s |
+| 2 | 1 | 7s / 21s / 10.5s |
+| 3 | .82 | 5.74s / 17.22s / 8.61s |
+| 4 | .68 | 4.76s / 14.28s / 7.14s |
+| 5 | .56 | 3.92s / 11.76s / 5.88s |
+
+**闪电标 / fast mode**：只有原账号下的 ChatGPT 自家模型有这个控件，DeepSeek 模型没有（`data-has-speed-control="false"`），但滑块根节点的 `data-fast-mode` 一直在。开启时（`data-fast-mode="true"`）：
+
+- `--es-pace = calc(var(--es-level-pace) * var(--es-fast-pace, .8))`，快两成；
+- 星空三层的缓动从 `linear` 换成 `cubic-bezier(.45, 0, .55, 1)`，每圈先蓄后涌再收，带呼吸的律动，不做成一味加速的死快；
+- 底渐变、扫光保持原来的线性节奏（`--es-speed`）。
+
+实测（CDP 读 `Range` 的 computed `animationDuration`）：档位 2 是 7s / 21s / 10.5s / 1.7s；fast mode 开则 5.6s / 16.8s / 8.4s / 1.7s，缓动切到 `cubic-bezier(.45, 0, .55, 1)`。
 
 ## Do / Don't
 
