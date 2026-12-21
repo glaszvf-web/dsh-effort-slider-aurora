@@ -1,6 +1,6 @@
 # 极光六色 · AURORA SIX 设计语言
 
-> 版本 1.0 · 2026-12-21 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2、融合版 v3）。
+> 版本 1.1 · 2026-12-21 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.1、融合版 v3.1）。
 > 作者：Aemeath（爱弥斯）· 许可：MIT。
 
 ## 一句话
@@ -75,7 +75,7 @@ Codex 桌面端只能被注入一份 `<style>`，不能加 DOM。融合版（`co
 
 ## 两端对照
 
-| | DSH 版（极光六色主题） | Codex 原版 v2 | Codex 融合版 v3 |
+| | DSH 版（极光六色主题） | Codex 原版 v2.1 | Codex 融合版 v3.1 |
 |---|---|---|---|
 | 载体 | DSH 插件：React 组件 + CSS | 纯 CSS 注入 | 纯 CSS 注入 |
 | 档位 | 0–5 + `∞` 莫比乌斯 | 0–5 | 0–5 |
@@ -88,6 +88,20 @@ Codex 桌面端只能被注入一份 `<style>`，不能加 DOM。融合版（`co
 
 DSH 版的星空是真正画出来的 SVG 波浪与星点，所以更细腻、有柔光雾；Codex 融合版用渐变近似，受限于只能改 CSS。两边共享同一套色板、时长、层级与节奏，切换宿主不会换一种“性格”。
 
+## 一级档位入口：输入框胶囊（DSH 2.2.0 新增）
+
+滑轨藏在模型菜单里时，调一次档要两次展开：先点开模型按钮，再找到推理等级那一行。2.2.0 起可以把入口换到输入框工具栏，变成一级入口。
+
+- **胶囊**：输入框右侧多一枚 28px 高的按钮，左边一颗 7px 色点，文字是 `档位` 加当前档位（`高`、`Max`、`∞`）。
+  - 色点与文字用档位 tone，light / dark 各一套：normal `#0e7490 / #67e8f9`，strong `#6d28d9 / #c4b5fd`，infinite `#a16207 / #fde047`，quiet `#6b7280 / #9ca3af`。
+  - 胶囊圆角 999px，高 28px，细描边 `rgba(40,32,90,.12)`（深色 `rgba(196,181,253,.5)`），hover 时描边变成文字色并带一点同色柔光。
+- **浮层**：点开胶囊，在按钮上方 8px 处浮出一张 300px 宽的圆角卡片（圆角 16px，背景暗玻璃 97% 不透明，`backdrop-filter: blur(14px)`，阴影 `0 18px 46px -12px rgba(0,0,0,.5)`）。
+  - 第一行：小标题 `思考档位` + 右边 `更多设置`；中间只复用了原来的 `Rail`；底部一行提示 `拖动松手生效 · 拖到最右 ∞ 进入莫比乌斯`。
+  - 浮层 fixed 定位，跟随按钮矩形，窗口尺寸或滚动变化时重算；点面板外或按 Escape 关闭；焦点自动落在滑轨上。
+  - 拖到 ∞ 或点 `更多设置` 会打开完整设置页（配色、入口、定时、预算都还在那里）。
+- **入口偏好**：`localStorage` 的 `dsh-codex-continuity.entry.v1`，默认 `menu`；可选 `capsule`。设置面板里 `档位入口` 一栏提供 菜单内 / 输入框胶囊 二选一，切回“菜单内”胶囊立刻消失。
+- 两种入口共用同一个 store 和同一个 `Rail` 组件，档位写入、莫比乌斯开关、预览与键盘行为完全一致。
+
 ## Do / Don't
 
 - Do 只从 `(a, b, glow, speed)` 派生新元素；新增一层之前先问它属于哪个节奏。
@@ -98,8 +112,8 @@ DSH 版的星空是真正画出来的 SVG 波浪与星点，所以更细腻、�
 
 ## 参考实现
 
-- `codex/effort-slider.css` —— Codex 原版极光六色（v2）
-- `codex/effort-slider-fusion.css` —— Codex 融合版（v3）
+- `codex/effort-slider.css` —— Codex 原版极光六色（v2.1）
+- `codex/effort-slider-fusion.css` —— Codex 融合版（v3.1）
 - DSH 版在根目录 `lib/client.js`（底座 [guishen101/dsh-codex-continuity](https://github.com/guishen101/dsh-codex-continuity)，其上游 [Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)）
 - 本仓库：https://github.com/glaszvf-web/dsh-effort-slider-aurora
 

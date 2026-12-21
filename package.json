@@ -1,7 +1,7 @@
 {
   "name": "dsh-codex-continuity",
-  "version": "2.1.2",
-  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，极光六色主题 / Codex-style reasoning-effort slider for DeepSeek Harness; the ChatGPT/Codex desktop CSS skin lives in codex/ · 2026-12-21 aurora six-tier fusion",
+  "version": "2.2.0",
+  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，极光六色主题，可选输入框一级档位胶囊入口 / Codex-style reasoning-effort slider for DeepSeek Harness with the aurora six-tier theme and an optional first-level effort capsule · 2026-12-21 · DSH 2.2.0",
   "icon": "./icon.svg",
   "license": "MIT",
   "author": "guishen101",
