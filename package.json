@@ -1,18 +1,18 @@
 {
   "name": "dsh-codex-continuity",
   "version": "2.2.0",
-  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，极光六色主题，可选输入框一级档位胶囊入口 / Codex-style reasoning-effort slider for DeepSeek Harness with the aurora six-tier theme and an optional first-level effort capsule · 2026-12-21 · DSH 2.2.0",
+  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，极光六色主题，可选输入框一级档位胶囊入口 / Codex-style reasoning-effort slider for DeepSeek Harness with the aurora six-tier theme and an optional first-level effort capsule",
   "icon": "./icon.svg",
   "license": "MIT",
   "author": "guishen101",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/guishen101/dsh-codex-continuity.git"
+    "url": "git+https://github.com/glaszvf-web/dsh-effort-slider-aurora.git"
   },
   "bugs": {
-    "url": "https://github.com/guishen101/dsh-codex-continuity/issues"
+    "url": "https://github.com/glaszvf-web/dsh-effort-slider-aurora/issues"
   },
-  "homepage": "https://github.com/guishen101/dsh-codex-continuity#readme",
+  "homepage": "https://github.com/glaszvf-web/dsh-effort-slider-aurora#readme",
   "keywords": [
     "dsh",
     "dsh-plugin",
