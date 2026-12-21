@@ -1,0 +1,99 @@
+# 极光六色 · ChatGPT / Codex 桌面版
+
+给 ChatGPT / Codex 桌面端的推理档位滑条换皮肤。纯 CSS 注入，不改应用文件；零运行时依赖，Node.js 22+。
+
+这里有两套可选皮肤：
+
+- `effort-slider.css` —— 原版极光六色（v2）。六档色板、暗玻璃轨道、双色流动填充、扫过的高光、滑块呼吸光与旋转光环、换档扩散环与亮波、渐变档位字。
+- `effort-slider-fusion.css` —— 融合版（v3）。在原版之上叠进 DSH 持续模式那种星云涌动、星尘粒子与一缕游动的光弧，全部用纯 CSS 实现，不新增 DOM 节点。
+
+## 长这样
+
+原版（`preview.html`）：
+
+![原版极光六色](./preview.png)
+
+融合版（`preview-fusion.html`）：
+
+![融合版：星云、星尘与光弧](./preview-fusion.png)
+
+也可以离线打开 `preview.html` 或 `preview-fusion.html`，点按钮或按左右方向键切档。
+
+## 前置条件
+
+- ChatGPT / Codex 桌面端以调试端口启动：`ChatGPT.exe --remote-debugging-port=9341`（常见启动器默认用 9341）
+- Node.js 22+（内置 `fetch` 与 `WebSocket`），无第三方依赖
+
+## 用法
+
+```bash
+node inject.mjs                                   # 注入原版 effort-slider.css
+node inject.mjs --css effort-slider-fusion.css    # 注入融合版
+node inject.mjs --port 9341
+node inject.mjs --status                          # 看样式在不在、弹窗开没开、当前档位
+node inject.mjs --remove                          # 撤掉
+node inject.mjs --wait 10                         # 等调试端口最多 10 秒
+node inject.mjs --json
+```
+
+注入后只在当前页面会话存活，应用重启或页面刷新后需要重新注入。
+如果已有启动链会在每次启动时往页面注入一份样式表，把想用的那份 CSS 追加到样式表末尾即可长期生效。
+
+## 色板与变量
+
+色板和流速都在两份 CSS 顶部的 `:has([aria-valuenow="N"])` 规则里，每个档位四个变量：
+
+| 变量 | 作用 |
+|---|---|
+| `--es-a` | 渐变起色 / 滑块主色 / 光环主色 |
+| `--es-b` | 渐变终色 / 滑块次色 |
+| `--es-glow` | 光晕、氛围光、标题柔光颜色 |
+| `--es-speed` | 流动一轮的时长，越小越快 |
+
+| 档位 | 颜色 | `--es-a` | `--es-b` | `--es-speed` |
+|---|---|---|---|---|
+| 0 | 青蓝 | `#5eead4` | `#38bdf8` | 3.2s |
+| 1 | 靛紫 | `#818cf8` | `#c084fc` | 2.4s |
+| 2 | 紫粉 | `#c084fc` | `#f472b6` | 1.7s |
+| 3 | 玫橙 | `#fb7185` | `#fbbf24` | 1.25s |
+| 4 | 鎏金 | `#fbbf24` | `#fb923c` | .95s |
+| 5 | 暖白 | `#fef08a` | `#fb7185` | .8s |
+
+可以改原文件，也可以另写一份覆盖变量的 CSS 再用 `--css` 指定。
+
+## 融合版多了什么
+
+- 星点：近层 240px tile 向左漂，远层 160px tile 向右漂，两层视差；尺寸 240px 的 tile 里三颗亮星，160px 的 tile 里两颗暗星。
+- 星云：三片白色椭圆光雾随填充一起漂移，色相由档位渐变提供。
+- 光弧：填充段里一条微微上拱的白亮细弧加外圈柔光，只在已点亮的那段里出现。
+- 原版的六档色板、流动填充、扫光、换档亮波、刻度点、光球呼吸与旋转光环、换档扩散环、渐变档位字全部保留。
+- `prefers-reduced-motion` 与应用自身 `data-reduced-motion="true"` 仍会让所有动画停下，退成静止渐变。
+- 实现全部落在 `Range-` 的 `background-image` 多层上，由一条 `es-aurora-drift` 关键帧驱动 11 层；没有改选择器约定，也没有加节点。
+
+## DOM 约定
+
+类名带 CSS Modules 哈希，选择器都用属性或前缀匹配，不要写完整类名。
+
+| 目标 | 选择器 |
+|---|---|
+| 滑条容器 | `[data-model-picker-power-slider]` |
+| 当前档位 | `[aria-valuenow="0..N"]`（位于 `[data-reasoning-slider]` 内） |
+| 轨道 | `[class*="Track-"]` |
+| 已填充部分 | `[class*="Range-"]` |
+| 刻度点 | `[class*="TickRail"] > span[data-selected="true"]` |
+| 滑块 | `[class*="ThumbWrapper"] > span` |
+| 弹窗顶部档位字 | `[class*="ViewPanel"]:has([data-model-picker-power-slider]) [data-effort-header="true"] [class*="ViewToggleEffortLabel"]` |
+
+应用更新后如果失效，先确认这几处属性和结构还在。
+
+## 踩过的坑
+
+1. `background: ... !important` 这种简写会把 `background-position` 一起带上 `!important`，把 keyframes 里的 `background-position` 动画压死。拆成 `background-image` / `background-size` / `background-repeat` 长写分开设。融合版的 11 层背景同理，只对 `background-image` / `background-size` / `background-repeat` 用 `!important`，把动画留给 `animation`。
+2. 换档一次性动画靠 `:has([aria-valuenow="N"])` 切换选择器触发；切档后规则重新命中，动画自动重播，不需要 JS 监听。
+3. 弹窗里可能同时存在两个 `ViewPanel`（正在显示的和预渲染的），只给包含滑条的那个 `ViewPanel` 下标题样式，避免误染隐藏面板。
+4. 滑块的 `::after` 光环用 `mask` 做细环；旧内核若不支持会退化成实心色块。
+5. 颜色变量要先用 `@property` 注册，`transition` 才能平滑过渡。
+
+## 许可
+
+MIT，版权与来源见上级目录的 `LICENSE` 与 `NOTICE`。

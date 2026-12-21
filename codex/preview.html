@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Codex Effort Slider Skin · Preview</title>
+<link rel="stylesheet" href="effort-slider.css">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: radial-gradient(1200px 600px at 50% 0%, #151830 0%, #0b0d18 60%, #070810 100%);
+    font-family: "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #e7e9f5;
+  }
+  .card {
+    width: 460px; padding: 28px 30px 30px; border-radius: 18px;
+    background: rgba(24, 24, 34, .92); border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 24px 60px -30px rgba(0, 0, 0, .9);
+  }
+  .ViewPanel-demo { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .header { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .ViewToggleEffortLabel-demo { font-size: 20px; font-weight: 600; letter-spacing: .2px; }
+  .model { font-size: 13px; color: rgba(231, 233, 245, .62); }
+  .demo-slider { width: 100%; padding: 14px 6px 6px; }
+  .demo-root { position: relative; height: 28px; }
+  .Track-demo {
+    position: absolute; left: 0; right: 0; top: 2px; height: 24px;
+    border-radius: 12px; overflow: hidden; display: block;
+  }
+  .Range-demo {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 12px 0 0 12px; overflow: hidden; display: block;
+  }
+  .TickRail-demo { position: absolute; inset: 0; height: 24px; top: 2px; display: block; }
+  .Tick-demo {
+    position: absolute; top: 50%; width: 4px; height: 4px; border-radius: 50%;
+    transform: translate(-50%, -50%); color: rgba(231, 233, 245, .28); background-color: currentColor;
+  }
+  .ThumbRail-demo { position: absolute; inset: 0; top: 2px; pointer-events: none; }
+  .thumb-pos { position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); }
+  .ThumbScale-demo { display: block; width: 28px; height: 28px; position: relative; }
+  .ThumbWrapper-demo { position: absolute; inset: 0; display: block; }
+  .Thumb-demo {
+    position: absolute; inset: 0; display: block; border-radius: 50%;
+    background: #fff; border: .5px solid rgba(255, 255, 255, .5);
+  }
+  .SliderKeyboardControl-demo { position: absolute; inset: 0; outline: none; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 18px; }
+  .controls button {
+    font: inherit; font-size: 12px; color: #cfd3ea; background: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 6px 13px; cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+  }
+  .controls button[data-active="true"] { color: #fff; background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .4); }
+  .hint { text-align: center; font-size: 12px; color: rgba(231, 233, 245, .45); margin: 18px 0 0; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="ViewPanel-demo">
+      <div class="header" data-effort-header="true">
+        <span class="ViewToggleEffortLabel-demo" id="effort-label">高</span>
+        <span class="model">Example Model · reasoning effort preview</span>
+      </div>
+      <div class="demo-slider">
+        <div data-model-picker-power-slider id="slider">
+          <div class="demo-root">
+            <span class="Track-demo"><span class="Range-demo" id="range"></span></span>
+            <span class="TickRail-demo" id="ticks"></span>
+            <div class="ThumbRail-demo">
+              <span class="thumb-pos" id="thumbPos">
+                <span class="ThumbScale-demo">
+                  <span class="ThumbWrapper-demo">
+                    <span class="Thumb-demo"></span>
+                  </span>
+                </span>
+              </span>
+            </div>
+            <span class="ThumbScale-demo ThumbInput-demo" id="sliderInput" role="slider" aria-hidden="true"
+                  aria-valuemin="0" aria-valuemax="5" aria-valuenow="2"
+                  style="position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none"></span>
+            <div class="SliderKeyboardControl-demo" data-reasoning-slider tabindex="0" aria-label="effort"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="controls" id="controls"></div>
+    <p class="hint">点按钮或按左右方向键切换档位；实际应用里档位上限随模型变化。</p>
+  </main>
+<script>
+  const LABELS = ['低', '中', '高', 'Max', '极限', '极昼'];
+  const MAX = LABELS.length - 1;
+  const slider = document.getElementById('slider');
+  const input = document.getElementById('sliderInput');
+  const range = document.getElementById('range');
+  const ticks = document.getElementById('ticks');
+  const thumbPos = document.getElementById('thumbPos');
+  const label = document.getElementById('effort-label');
+  const controls = document.getElementById('controls');
+  const keyboard = slider.querySelector('[data-reasoning-slider]');
+  const W = 0;
+
+  const tickEls = LABELS.map((_, i) => {
+    const el = document.createElement('span');
+    el.className = 'Tick-demo';
+    el.dataset.selected = 'false';
+    ticks.appendChild(el);
+    return el;
+  });
+  const buttons = LABELS.map((name, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = i + ' · ' + name;
+    b.onclick = () => setLevel(i);
+    controls.appendChild(b);
+    return b;
+  });
+
+  function trackWidth() {
+    return slider.clientWidth - 12;
+  }
+
+  function setLevel(level) {
+    const v = Math.max(0, Math.min(MAX, Number(level)));
+    const w = trackWidth();
+    const usable = w - 26;
+    input.setAttribute('aria-valuenow', String(v));
+    input.setAttribute('aria-valuemax', String(MAX));
+    const x = 13 + (usable * v) / MAX;
+    thumbPos.style.left = x + 'px';
+    range.style.transform = 'translateX(' + (x - w) + 'px)';
+    tickEls.forEach((el, i) => {
+      el.style.left = (13 + (usable * i) / MAX) + 'px';
+      el.dataset.selected = i <= v ? 'true' : 'false';
+    });
+    label.textContent = LABELS[v];
+    buttons.forEach((b, i) => b.dataset.active = i === v ? 'true' : 'false');
+  }
+
+  keyboard.addEventListener('keydown', (e) => {
+    const now = Number(input.getAttribute('aria-valuenow'));
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); setLevel(now + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); setLevel(now - 1); }
+  });
+  window.addEventListener('resize', () => setLevel(input.getAttribute('aria-valuenow')));
+  setLevel(2);
+</script>
+</body>
+</html>

@@ -4,4 +4,7 @@ NOTICE
 极光六色皮肤：移植自 Claude Code 为 Codex 桌面端写的 codex-effort-slider（MIT，自产）。
 本地改动：融合为 DSH 插件、默认极光六色、改名莫比乌斯、修拖动闪烁、隐藏滚动条。
 
+Codex 桌面端皮肤（codex/）：来自 Claude Code 为 Codex 桌面端写的 codex-effort-slider（MIT，自产），此处为公开版，去掉内部资产标记。
+Codex 融合版（codex/effort-slider-fusion.css）：Aemeath 在 Codex 原版之上用纯 CSS 融入 DSH 持续模式的星云、星尘与光弧语言（MIT）。
+
 全部版权行与 MIT 许可全文见 LICENSE。

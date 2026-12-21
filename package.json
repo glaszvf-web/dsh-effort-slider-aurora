@@ -1,7 +1,7 @@
 {
   "name": "dsh-codex-continuity",
   "version": "2.1.2",
-  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，可选 DSH 蓝和星云紫两套流动星光渐变 / Codex-style model picker and persistent mode for DSH with flowing blue and purple stardust gradients · 2026-12-21 本地融合版：新增第三套极光六色主题（移植 Claude Code 的 codex-effort-slider 皮肤）",
+  "description": "DSH 的 Codex 风格模型滑块与 ∞ 莫比乌斯模式，极光六色主题 / Codex-style reasoning-effort slider for DeepSeek Harness; the ChatGPT/Codex desktop CSS skin lives in codex/ · 2026-12-21 aurora six-tier fusion",
   "icon": "./icon.svg",
   "license": "MIT",
   "author": "guishen101",
@@ -41,7 +41,8 @@
     "README.md",
     "test",
     "preview",
-    "screenshots.json"
+    "screenshots.json",
+    "codex"
   ],
   "scripts": {
     "test": "node --test"
