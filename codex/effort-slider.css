@@ -1,4 +1,4 @@
-/* Codex desktop — reasoning effort slider skin (v2.1 · original aurora six)
+/* Codex desktop — reasoning effort slider skin (v2.2 · original aurora six, fast-mode overlay fix)
  *
  * Paints the reasoning-effort slider popup from the outside, using only the
  * stable data attributes exposed by the app:
@@ -53,6 +53,11 @@
 }
 
 /* Filled portion: flowing two-color gradient plus a slow white sheen. */
+/* Fast mode (lightning badge) renders its own native lens: a canvas inside
+   Field- > Fill- > Mask- sits above Range and paints a blue/violet fill.
+   Hide that decorative layer so the aurora sky stays visible in fast mode. */
+[data-model-picker-power-slider] [class*="Field-"] { display: none !important; }
+
 [data-model-picker-power-slider] [class*="Range-"] {
   background-color: transparent !important;
   background-image: linear-gradient(105deg, var(--es-a) 0%, var(--es-b) 50%, var(--es-a) 100%) !important;

@@ -1,6 +1,6 @@
 # 极光六色 · AURORA SIX 设计语言
 
-> 版本 1.4 · 2026-12-28 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.1、融合版 v4.1）。
+> 版本 1.5 · 2026-12-28 · 适用：DSH 思考档位滑块（`dsh-codex-continuity` 极光六色主题，含可选的输入框胶囊入口）与 ChatGPT / Codex 桌面端极光六色皮肤（原版 v2.2、融合版 v4.2）。
 > 作者：Aemeath（爱弥斯）· 许可：MIT。
 
 ## 一句话
@@ -76,7 +76,7 @@ Codex 桌面端只能被注入一份 `<style>`，不能加 DOM。融合版 v4.0�
 
 ## 两端对照
 
-| | DSH 版（极光六色主题） | Codex 原版 v2.1 | Codex 融合版 v4.0 |
+| | DSH 版（极光六色主题） | Codex 原版 v2.2 | Codex 融合版 v4.2 |
 |---|---|---|---|
 | 载体 | DSH 插件：React 组件 + CSS | 纯 CSS 注入 | 纯 CSS 注入 |
 | 档位 | 0–5 + `∞` 莫比乌斯 | 0–5 | 0–5 |
@@ -124,6 +124,8 @@ DSH 版的星空动画本来就是固定节拍（近星 7s、远星 21s、极光
 
 实测（CDP 读 `Range` 的 computed `animationDuration`）：档位 2 是 7s / 21s / 10.5s / 1.7s；fast mode 开则 5.6s / 16.8s / 8.4s / 1.7s，缓动切到 `cubic-bezier(.45, 0, .55, 1)`。
 
+**fast mode 的原生遮罩（v1.5 修）**：打开闪电后，原生会在 `Range` 里插入 `Field- > Fill- > Mask- > Canvas`，用一张蓝紫渐变 canvas 盖住背景，任何 `Range` 背景都会被它遮掉。两份 Codex 皮肤加 `[data-model-picker-power-slider] [class*="Field-"] { display: none !important; }` 摘掉这层装饰，星空、六色和双星线在 fast mode 下照常显示，只保留更快的节奏。DSH 端没有这层，不受影响。
+
 ## Do / Don't
 
 - Do 只从 `(a, b, glow, speed)` 派生新元素；新增一层之前先问它属于哪个节奏。
@@ -134,8 +136,8 @@ DSH 版的星空动画本来就是固定节拍（近星 7s、远星 21s、极光
 
 ## 参考实现
 
-- `codex/effort-slider.css` —— Codex 原版极光六色（v2.1）
-- `codex/effort-slider-fusion.css` —— Codex 融合版（v4.0）
+- `codex/effort-slider.css` —— Codex 原版极光六色（v2.2）
+- `codex/effort-slider-fusion.css` —— Codex 融合版（v4.2）
 - DSH 版在根目录 `lib/client.js`（底座 [guishen101/dsh-codex-continuity](https://github.com/guishen101/dsh-codex-continuity)，其上游 [Microqian2th/dsh-codex-effort-slider](https://github.com/Microqian2th/dsh-codex-effort-slider)）
 - 本仓库：https://github.com/glaszvf-web/dsh-effort-slider-aurora
 

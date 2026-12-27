@@ -1,5 +1,11 @@
 # 更新记录
 
+## 2026-12-28 · 2.2.2
+
+- 修复原账号 ChatGPT 模型的闪电标（fast mode）一开皮肤变蓝：原生会在 `Range` 里插入 `Field- > Fill- > Mask- > Canvas` 的蓝紫光效层盖住背景。两份 Codex 皮肤（原版 v2.2 / 融合版 v4.2）都加 `[data-model-picker-power-slider] [class*="Field-"] { display: none !important; }` 摘掉这层，六色星空在 fast mode 下照常显示，节奏继续按 `--es-fast-pace` 再快两成。DSH 端 2.2.1 的双星线不变。
+- 实机验证：开闪电后 `data-fast-mode=true`、Field 计算样式 `display:none`、Range 背景仍是两层星空 SVG，动画仍走 fast 节奏。新增回归测试，`node --test` 39 个通过。
+- 设计语言 v1.5。
+
 ## 2026-12-28 · 2.2.1
 
 - DSH 滑轨：每个思考档位都亮起远、近两道星线。原来 `normal` 星空透明度 `.45`、`strong` `.78`，把远层那根线压得看不见，只剩 ∞ 档两条；现在三档都不再降透明度，远层描边改用 `var(--dcc-crest)`、透明度 `.9`，跟 ∞ 档一个样。

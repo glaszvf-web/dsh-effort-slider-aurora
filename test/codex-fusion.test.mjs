@@ -68,6 +68,12 @@ test('codex fusion paces the sky by effort level and fast mode', () => {
   assert.ok(fusion.includes('--es-sky-ease: cubic-bezier(.45, 0, .55, 1);'))
 })
 
+test('fast mode hides the native Field/canvas lens in both Codex skins', () => {
+  const rule = '[data-model-picker-power-slider] [class*="Field-"] { display: none !important; }'
+  assert.ok(original.includes(rule), 'original skin must hide the fast-mode canvas lens')
+  assert.ok(fusion.includes(rule), 'fusion skin must hide the fast-mode canvas lens')
+})
+
 test('codex fusion downgrades motion for both OS and app preferences', () => {
   assert.ok(fusion.includes('prefers-reduced-motion: reduce'))
   assert.ok(fusion.includes('data-reduced-motion="true"'))
