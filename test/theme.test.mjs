@@ -127,3 +127,11 @@ test('aurora theme keeps the Claude Code codex-effort-slider elements', () => {
   for (const token of ['@property --dcc-es-a', '--dcc-es-b', '--dcc-es-glow', 'aria-valuenow="0"', 'aria-valuenow="5"', 'conic-gradient', 'es-flow', 'es-sheen', 'es-wave', 'es-spin', 'es-breathe', 'es-ring', 'background-clip:text', 'drop-shadow(0 0 7px var(--dcc-es-glow))', 'radial-gradient(circle at 32% 28%', 'data-tone="infinite"']) assert.ok(src.includes(token), 'missing: ' + token)
 })
 
+test('every active effort tier shows both sky streams at full strength', () => {
+  assert.match(src, /\.dcc-sky \.dcc-far\{color:var\(--dcc-crest\);animation-duration:21s;animation-delay:-6\.9s;opacity:\.9\}/)
+  assert.match(src, /\.dcc-sky \.dcc-near\{color:var\(--dcc-crest\);animation-delay:-1\.3s\}/)
+  assert.match(src, /\.dcc-rail\[data-tone="normal"\] \.dcc-sky,\.dcc-rail\[data-tone="strong"\] \.dcc-sky\{opacity:1\}/)
+  assert.ok(!/\.dcc-rail\[data-tone="(normal|strong)"\] \.dcc-sky\{opacity:\.(45|78)\}/.test(src), 'normal/strong dimming must stay gone')
+  assert.ok(src.includes("current('far', 'c35 0 44 -8 80 -8 s46 15 85 15 s48 -7 75 -7 '") && src.includes("current('near', 'c20 0 36 6 56 6 s36 -12 70 -12 s34 10 58 10 s30 -4 56 -4 '"))
+})
+
